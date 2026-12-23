@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.dpcnsg/victorview-books",
   "title": "victorview books (classic letters, newly translated)",
-  "description": "Find books of classic letters (Seneca, Pliny, the Adams, Lincoln) by theme, with store links.",
-  "version": "0.1.0",
+  "description": "Find a letter of Pliny by situation, and books of classic letters (Seneca, Pliny, Adams, Lincoln).",
+  "version": "0.2.0",
   "websiteUrl": "https://victorview.netlify.app",
   "remotes": [
     {

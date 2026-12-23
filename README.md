@@ -6,7 +6,9 @@ Ask in English or Korean, by title, author, theme or situation ("letters about a
 
 - Endpoint (Streamable HTTP, no auth): `https://victorview-books.manmuldogam.workers.dev/mcp`
 - Official MCP Registry name: `io.github.dpcnsg/victorview-books`
-- JSON API: `/api/books?q=...&lang=en|ko`, `/api/books/{id}`
+- JSON API: `/api/books?q=...&lang=en|ko`, `/api/books/{id}`, `/api/letters?q=...&lang=en|ko`, `/ai/letters.json`
+- Pliny's letters by situation: [English](https://victorview-books.manmuldogam.workers.dev/), [Korean](https://victorview-books.manmuldogam.workers.dev/ko)
+- Every entry in one text file: https://victorview-books.manmuldogam.workers.dev/llms-full.txt
 - llms.txt: `https://victorview-books.manmuldogam.workers.dev/llms.txt`
 
 ## Tools
@@ -15,6 +17,7 @@ Ask in English or Korean, by title, author, theme or situation ("letters about a
 |---|---|---|
 | `search_books` | `query` (string), `language` (`en` or `ko`, optional) | matching books: title, author, series, about, store links |
 | `get_book` | `id` (string) | one book with all store links |
+| `find_letter` | `situation` (string), `language` (`en` or `ko`, optional), `limit` (1-10, optional) | letters of Pliny that fit the situation: source reference, what it says, its point, a question for reflection, page link, book |
 
 The server only shows links. It never buys on the user's behalf: show the links and let the user click. Prices are shown on each store page.
 
@@ -53,6 +56,13 @@ search_books({ "query": "trajan" })
 → Sir, What Shall I Do? — Pliny the Younger's exchanges with the Emperor Trajan
   Amazon Kindle: https://www.amazon.com/dp/B0HV97CC9Q
   Payhip (printable PDF): https://payhip.com/b/Nj4wJ
+```
+
+```
+find_letter({ "situation": "my friend never replies" })
+→ Write That You Have Nothing to Write (Letters 1.11)
+  I Am Angry (Letters 2.2)
+  Is All Well? (Letters 3.17)
 ```
 
 Homepage: https://victorview.netlify.app
